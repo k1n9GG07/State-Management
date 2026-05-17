@@ -22,6 +22,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+/// Главный экран приложения, реализующий логику счетчика с сохранением состояния.
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
@@ -32,6 +33,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  /// Текущее значение счетчика, отображаемое в интерфейсе.
   int _counter = 0;
 
   @override
@@ -40,7 +42,8 @@ class _MyHomePageState extends State<MyHomePage> {
     _loadCounter();
   }
 
-  // Загрузка сохраненного значения при запуске приложения
+  /// Асинхронно загружает ранее сохраненное значение счетчика из SharedPreferences.
+  /// Если значение не найдено, устанавливает 0.
   Future<void> _loadCounter() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
@@ -48,7 +51,7 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 
-  // Увеличение счетчика и сохранение нового значения
+  /// Увеличивает [ _counter ] на 1 и сохраняет новое значение в постоянную память.
   Future<void> _incrementCounter() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
